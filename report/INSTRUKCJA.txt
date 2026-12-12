@@ -1,0 +1,73 @@
+Rytm wypożyczeń rowerów w Waszyngtonie
+Analiza i wizualizacja danych • Capital Bikeshare • 2011–2012
+
+1. Jak przeczytać wyniki
+
+Rozpakuj całe archiwum do osobnego folderu. Otwórz raport.pdf.
+Na pierwszej stronie znajdziesz porównanie godzin szczytu, na drugiej
+histogram i wykres pudełkowy, a na trzeciej kontrolę kompletności danych.
+
+Notebook analiza.ipynb zawiera kod w Pythonie, wykonane obliczenia, tabele
+i wykresy. Plik data/hour.csv zawiera dane potrzebne do powtórzenia analizy.
+Zachowaj układ folderów po rozpakowaniu.
+
+2. Jak odtworzyć analizę
+
+Potrzebujesz Pythona 3.12 i dostępu do internetu przy pierwszej instalacji
+bibliotek. Sam notebook korzysta z lokalnej kopii danych. Otwórz terminal
+w folderze z plikami analiza.ipynb i requirements.txt.
+
+W systemie Windows (PowerShell)
+
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\jupyter-lab.exe analiza.ipynb
+
+W systemie Linux lub macOS (z Pythonem 3.12)
+
+    python -m venv .venv
+    . .venv/bin/activate
+    python -m pip install -r requirements.txt
+    jupyter lab analiza.ipynb
+
+W JupyterLab wybierz z menu Kernel polecenie „Restart Kernel and Run All
+Cells”. W polskiej wersji uruchom ponownie jądro i wykonaj wszystkie komórki.
+Jeśli masz już środowisko z wymaganymi pakietami, możesz otworzyć w nim
+analiza.ipynb i wybrać jądro Python 3.
+
+Alternatywnie po aktywacji środowiska uruchom notebook z terminala.
+Polecenie zapisze wyniki w osobnym pliku wynik.ipynb.
+
+    jupyter nbconvert --to notebook --execute analiza.ipynb --output wynik.ipynb
+
+Jeśli pracujesz w chmurze z katalogiem domowym tylko do odczytu, przed
+poleceniem Jupyter ustaw w tej samej sesji powłoki Linux ścieżki zapisu.
+
+    export JUPYTER_CONFIG_DIR="$PWD/.venv/jupyter-config" JUPYTER_RUNTIME_DIR="$PWD/.venv/runtime"
+    export IPYTHONDIR="$PWD/.venv/ipython" XDG_CACHE_HOME="$PWD/.venv/cache"
+    export XDG_DATA_HOME="$PWD/.venv/data" XDG_CONFIG_HOME="$PWD/.venv/config"
+
+3. Jak sprawdzić wynik
+
+Wszystkie 12 komórek kodu powinno wykonać się bez błędów. W folderze
+figures powstaną cztery pliki PNG, w tym polska i angielska wersja
+głównego wykresu. Notebook sprawdza m.in. zgodność liczników wypożyczeń,
+unikalność par daty i godziny oraz sumę 100% dla każdej linii wykresu.
+
+W pliku wejściowym jest 17 379 wierszy danych. Kontrola pełnych dni
+powinna wskazać 443 dni robocze, 195 dni weekendowych i 17 świąt.
+Godziny szczytu w obu próbach powinny być takie same.
+
+4. Dane i licencja
+
+Hadi Fanaee-T (2013), Bike Sharing Dataset, UCI Machine Learning Repository
+https://doi.org/10.24432/C5W894
+Licencja danych CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Dołączono niezmieniony plik hour.csv z kopii Udacity
+https://raw.githubusercontent.com/udacity/deep-learning-v2-pytorch/83d69f31047c0daa0d24c500eb3ba850c3380f89/project-bikesharing/Bike-Sharing-Dataset/hour.csv
+
+W razie potrzeby pobierz archiwum UCI i wypakuj z niego hour.csv
+do podfolderu data obok notebooka.
+https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
