@@ -1,0 +1,2 @@
+Ten folder zawiera wszystkie materiały wykorzystane w ramach przedmiotu 'Analiza i wizualizacja danych'.
+Jest to baseline by zrozumieć jakie m..in. mogą zostać wykonane rzeczy w ramach zadania finalnego
